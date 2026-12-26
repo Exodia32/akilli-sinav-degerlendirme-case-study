@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Akıllı Sınav Değerlendirme Sistemi Mimarisi</title>
+  <desc id="arch-desc">C# .NET 9.0 WinForms istemcisi, SQLite WAL 10 tablolu KVKK veritabanı, Apriori motoru ve Python FastAPI yerel QLoRA/GGUF LLM servisini gösteren katmanlı mimari diyagram.</desc>
+
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="640" rx="16" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="sans" font-size="20" font-weight="700" fill="#0F172A">Sistem Mimarisi — %100 Yerel (On-Premise) &amp; KVKK Uyumlu Altyapı</text>
+  <text x="32" y="60" class="sans" font-size="13" fill="#475569">Bulut bağımlılığı olmadan okul bilgisayarlarında çalışan masaüstü, ilişkisel veritabanı ve yerel yapay zeka katmanları</text>
+
+  <!-- Privacy Badge -->
+  <rect x="782" y="20" width="306" height="32" rx="16" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+  <circle cx="800" cy="36" r="5" fill="#059669"/>
+  <text x="814" y="40" class="sans" font-size="12" font-weight="600" fill="#065F46">Çevrimdışı Çalışır • Sıfır PII • AnonimKod</text>
+
+  <!-- Outer On-Premise Boundary -->
+  <rect x="24" y="78" width="1072" height="538" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="44" y="68" width="248" height="20" rx="4" fill="#EEF2FF"/>
+  <text x="54" y="82" class="sans" font-size="11" font-weight="700" fill="#3730A3" letter-spacing="0.4">YEREL OKUL SUNUCUSU / BİLGİSAYARI</text>
+
+  <!-- ==================== COLUMN 1: DESKTOP CLIENT ==================== -->
+  <!-- Card 1A: Data Inputs -->
+  <rect x="44" y="104" width="316" height="106" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="44" y="104" width="316" height="30" rx="10" fill="#181E36"/>
+  <rect x="44" y="124" width="316" height="10" fill="#181E36"/>
+  <text x="58" y="124" class="sans" font-size="12.5" font-weight="700" fill="#FFFFFF">1. Yerel Veri Girdileri</text>
+
+  <rect x="56" y="144" width="140" height="24" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <text x="64" y="160" class="mono" font-size="10.5" fill="#334155">Optik .dat / .csv</text>
+
+  <rect x="204" y="144" width="144" height="24" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <text x="212" y="160" class="mono" font-size="10.5" fill="#334155">A/B Cevap Anahtarı</text>
+
+  <rect x="56" y="175" width="292" height="24" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+  <text x="64" y="191" class="sans" font-size="11" fill="#334155">2 Sütunlu Soru PDF'i (windows-1254 / UTF-8)</text>
+
+  <!-- Arrow 1A -> 1B -->
+  <line x1="202" y1="210" x2="202" y2="232" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- Card 1B: C# .NET 9.0 WinForms -->
+  <rect x="44" y="236" width="316" height="226" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="44" y="236" width="316" height="34" rx="10" fill="#4F46E5"/>
+  <rect x="44" y="260" width="316" height="10" fill="#4F46E5"/>
+  <text x="58" y="258" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">2. Masaüstü İstemcisi (C# / .NET 9.0)</text>
+
+  <rect x="58" y="282" width="288" height="30" rx="6" fill="#EEF2FF"/>
+  <text x="68" y="301" class="sans" font-size="11.5" font-weight="600" fill="#312E81">OptikParserService</text>
+  <text x="192" y="301" class="sans" font-size="10.5" fill="#475569">Sabit genişlik + kayma</text>
+
+  <rect x="58" y="318" width="288" height="30" rx="6" fill="#EEF2FF"/>
+  <text x="68" y="337" class="sans" font-size="11.5" font-weight="600" fill="#312E81">PdfSoruParser (PdfPig)</text>
+  <text x="206" y="337" class="sans" font-size="10.5" fill="#475569">81 MEB TYT Konusu</text>
+
+  <rect x="58" y="354" width="288" height="30" rx="6" fill="#EEF2FF"/>
+  <text x="68" y="373" class="sans" font-size="11.5" font-weight="600" fill="#312E81">SinavDegerlendirme</text>
+  <text x="196" y="373" class="sans" font-size="10.5" fill="#475569">A/B Net = D − Y / 4</text>
+
+  <rect x="58" y="390" width="288" height="30" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="68" y="409" class="sans" font-size="11.5" font-weight="700" fill="#065F46">AprioriService</text>
+  <text x="166" y="409" class="sans" font-size="10.5" fill="#047857">Destek / Güven / Lift Motoru</text>
+
+  <rect x="58" y="426" width="288" height="26" rx="6" fill="#FEF3C7" stroke="#FDE68A"/>
+  <text x="68" y="443" class="sans" font-size="10.5" font-weight="600" fill="#92400E">KVKK Tuzlu SHA-256 → OGR-XXXXXXXXXXXX</text>
+
+  <!-- Arrow 1B -> 1C -->
+  <line x1="202" y1="462" x2="202" y2="484" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Card 1C: Teacher-in-the-loop -->
+  <rect x="44" y="488" width="316" height="106" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="58" y="510" class="sans" font-size="12.5" font-weight="700" fill="#065F46">Öğretmen Geri Besleme Döngüsü</text>
+  <text x="58" y="530" class="sans" font-size="11.5" fill="#334155">• Tekil düzeltme: "Konuyu Ata" → /feedback</text>
+  <text x="58" y="549" class="sans" font-size="11.5" fill="#334155">• Toplu onay: "Eşleşmeleri Onayla" → /batch</text>
+  <text x="58" y="568" class="sans" font-size="11" font-weight="600" fill="#059669">Yeniden eğitim gerekmeden canlı RAG adaptasyonu</text>
+  <text x="58" y="584" class="sans" font-size="10.5" fill="#64748B">Rol bazlı erişim: Öğretmen (Şifresiz) / Yönetici (Şifreli)</text>
+
+  <!-- ==================== COLUMN 2: SQLITE WAL DB ==================== -->
+  <rect x="404" y="104" width="292" height="332" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="404" y="104" width="292" height="34" rx="10" fill="#0F172A"/>
+  <rect x="404" y="128" width="292" height="10" fill="#0F172A"/>
+  <text x="418" y="126" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">3. SQLite Veritabanı (WAL Modu)</text>
+
+  <!-- DB Badges -->
+  <rect x="418" y="148" width="136" height="22" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="426" y="163" class="mono" font-size="10" font-weight="600" fill="#065F46">journal_mode = WAL</text>
+
+  <rect x="560" y="148" width="122" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="568" y="163" class="mono" font-size="10" font-weight="600" fill="#1E40AF">10 Tablo • FK ON</text>
+
+  <text x="418" y="190" class="sans" font-size="11" font-weight="700" fill="#475569">KVKK Uyumlu Şema (PII Sütunu Yok)</text>
+
+  <!-- 10 Table Pills (2 columns x 5 rows) -->
+  <rect x="418" y="200" width="128" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="425" y="216" class="mono" font-size="10" fill="#1E293B">Ogrenciler</text>
+
+  <rect x="554" y="200" width="128" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="561" y="216" class="mono" font-size="10" fill="#1E293B">Sinavlar</text>
+
+  <rect x="418" y="230" width="128" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="425" y="246" class="mono" font-size="10" fill="#1E293B">KazanimKatalogu</text>
+
+  <rect x="554" y="230" width="128" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="561" y="246" class="mono" font-size="10" fill="#1E293B">SinavSorulari</text>
+
+  <rect x="418" y="260" width="128" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="425" y="276" class="mono" font-size="10" fill="#1E293B">KitapcikSablon</text>
+
+  <rect x="554" y="260" width="128" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="561" y="276" class="mono" font-size="10" fill="#1E293B">SoruYanitlari</text>
+
+  <rect x="418" y="290" width="128" height="24" rx="5" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="425" y="306" class="mono" font-size="10" fill="#312E81">SinavGecmisi</text>
+
+  <rect x="554" y="290" width="128" height="24" rx="5" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="561" y="306" class="mono" font-size="10" fill="#312E81">KazanimDurum</text>
+
+  <rect x="418" y="320" width="128" height="24" rx="5" fill="#FEF3C7" stroke="#FDE68A"/>
+  <text x="425" y="336" class="mono" font-size="10" fill="#92400E">AnalizOnbellek</text>
+
+  <rect x="554" y="320" width="128" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="561" y="336" class="mono" font-size="10" fill="#1E293B">SistemAyarlari</text>
+
+  <!-- DB Security/Guard Note -->
+  <rect x="418" y="356" width="264" height="66" rx="6" fill="#F1F5F9"/>
+  <text x="428" y="374" class="sans" font-size="11" font-weight="700" fill="#0F172A">Veri Bütünlüğü &amp; Önbellekleme</text>
+  <text x="428" y="392" class="sans" font-size="10.5" fill="#475569">• UNIQUE SHA-256 dosya hash (mükerrer engel)</text>
+  <text x="428" y="409" class="sans" font-size="10.5" fill="#475569">• JSON analiz önbelleği &amp; hızlı yeniden açılış</text>
+
+  <!-- Card 2B: Longitudinal Tracking -->
+  <rect x="404" y="454" width="292" height="140" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="418" y="478" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Boylamasına İzleme &amp; Karar Eşikleri</text>
+  <text x="418" y="499" class="sans" font-size="11.5" fill="#334155">• ZBG Skoru &amp; Sonraki Sınav Net Tahmini</text>
+  <text x="418" y="518" class="sans" font-size="11.5" fill="#334155">• Kanıta dayalı kazanım durum geçişleri:</text>
+
+  <rect x="418" y="530" width="90" height="22" rx="11" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="426" y="545" class="sans" font-size="10" font-weight="600" fill="#B91C1C">Eksik (Teyitli)</text>
+
+  <rect x="514" y="530" width="70" height="22" rx="11" fill="#FEF3C7" stroke="#FDE68A"/>
+  <text x="526" y="545" class="sans" font-size="10" font-weight="600" fill="#B45309">Gelişiyor</text>
+
+  <rect x="590" y="530" width="62" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="601" y="545" class="sans" font-size="10" font-weight="600" fill="#047857">Kapandı</text>
+
+  <text x="418" y="578" class="mono" font-size="10" fill="#64748B">TauY=0.70 • TauE=0.40 • Delta=0.15</text>
+
+  <!-- ==================== COLUMN 3: LOCAL AI MICROSERVICE ==================== -->
+  <!-- Card 3A: Python FastAPI -->
+  <rect x="740" y="104" width="336" height="150" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="740" y="104" width="336" height="34" rx="10" fill="#3730A3"/>
+  <rect x="740" y="128" width="336" height="10" fill="#3730A3"/>
+  <text x="754" y="126" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">4. Yerel AI Servisi (Python FastAPI)</text>
+
+  <text x="754" y="158" class="mono" font-size="11" font-weight="600" fill="#4F46E5">http://127.0.0.1:8000 (Uvicorn)</text>
+
+  <rect x="754" y="169" width="96" height="22" rx="4" fill="#EEF2FF"/>
+  <text x="762" y="184" class="mono" font-size="10" fill="#312E81">POST /classify</text>
+
+  <rect x="858" y="169" width="100" height="22" rx="4" fill="#EEF2FF"/>
+  <text x="866" y="184" class="mono" font-size="10" fill="#312E81">POST /guidance</text>
+
+  <rect x="966" y="169" width="96" height="22" rx="4" fill="#ECFDF5"/>
+  <text x="974" y="184" class="mono" font-size="10" fill="#065F46">POST /feedback</text>
+
+  <rect x="754" y="198" width="132" height="22" rx="4" fill="#ECFDF5"/>
+  <text x="762" y="213" class="mono" font-size="10" fill="#065F46">POST /feedback/batch</text>
+
+  <rect x="894" y="198" width="82" height="22" rx="4" fill="#F1F5F9"/>
+  <text x="902" y="213" class="mono" font-size="10" fill="#334155">GET /health</text>
+
+  <text x="754" y="241" class="sans" font-size="10.5" fill="#475569">Yalnızca anonim kod, net ve konu özeti işlenir (Çevrimdışı yedekli)</text>
+
+  <!-- Arrow 3A <-> 3B -->
+  <line x1="908" y1="254" x2="908" y2="274" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arrow-indigo)" marker-start="url(#arrow-indigo)"/>
+
+  <!-- Card 3B: Dynamic Few-Shot RAG -->
+  <rect x="740" y="278" width="336" height="122" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="754" y="302" class="sans" font-size="12.5" font-weight="700" fill="#065F46">Dinamik Few-Shot RAG Hafızası</text>
+  <text x="754" y="322" class="mono" font-size="10.5" fill="#334155">TfidfVectorizer(char_wb, 3-5-gram)</text>
+  <text x="754" y="341" class="sans" font-size="11" fill="#475569">• Kosinüs benzerliği (min_sim=0.18, top_k=3)</text>
+  <text x="754" y="360" class="sans" font-size="11" fill="#475569">• Öğretmen düzeltmeleri öncelikli (Eşitlikte üstün)</text>
+  <text x="754" y="379" class="sans" font-size="11" fill="#475569">• Atomik JSONL kayıt — SHA-256(ders||soru_metni)</text>
+
+  <!-- Arrow 3B <-> 3C -->
+  <line x1="908" y1="400" x2="908" y2="420" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arrow-indigo)" marker-start="url(#arrow-indigo)"/>
+
+  <!-- Card 3C: Dual Mode Local LLM -->
+  <rect x="740" y="424" width="336" height="170" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="754" y="448" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Çift Modlu Yerel LLM Çıkarım Motoru</text>
+  <text x="754" y="466" class="sans" font-size="11" fill="#64748B">Aynı FastAPI kontratı • C# istemcisinde sıfır değişiklik</text>
+
+  <!-- CPU Mode Box -->
+  <rect x="754" y="478" width="150" height="102" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="764" y="498" class="sans" font-size="11.5" font-weight="700" fill="#065F46">CPU Modu (Okul PC)</text>
+  <text x="764" y="516" class="mono" font-size="10.5" font-weight="600" fill="#047857">GGUF Q4_K_M</text>
+  <text x="764" y="534" class="sans" font-size="10.5" fill="#334155">Boyut: 1.80 GB</text>
+  <text x="764" y="551" class="mono" font-size="9.5" fill="#475569">llama-server :8081</text>
+  <text x="764" y="568" class="sans" font-size="10" font-weight="600" fill="#059669">GPU Gerektirmez</text>
+
+  <!-- GPU Mode Box -->
+  <rect x="912" y="478" width="150" height="102" rx="8" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="922" y="498" class="sans" font-size="11.5" font-weight="700" fill="#312E81">GPU Modu (QLoRA)</text>
+  <text x="922" y="516" class="mono" font-size="10.5" font-weight="600" fill="#4338CA">Qwen2.5-3B-Inst</text>
+  <text x="922" y="534" class="sans" font-size="10.5" fill="#334155">4-bit NF4 (6 GB)</text>
+  <text x="922" y="551" class="sans" font-size="10.5" fill="#475569">6.518 SFT Örneği</text>
+  <text x="922" y="568" class="sans" font-size="10" font-weight="600" fill="#4F46E5">%83,2 Doğruluk</text>
+
+  <!-- ==================== INTER-COLUMN ARROWS ==================== -->
+  <!-- Desktop <-> SQLite -->
+  <line x1="360" y1="310" x2="400" y2="310" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow-indigo)" marker-start="url(#arrow-indigo)"/>
+  <text x="364" y="301" class="sans" font-size="9.5" font-weight="600" fill="#4F46E5">SQL</text>
+
+  <!-- Desktop -> FastAPI (Top bridge over SQLite) -->
+  <path d="M 360 250 L 382 250 L 382 94 L 718 94 L 718 164 L 736 164" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+  <rect x="492" y="84" width="118" height="18" rx="4" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="500" y="96" class="mono" font-size="9.5" font-weight="600" fill="#3730A3">HTTP JSON :8000</text>
+
+  <!-- Feedback Loop -> RAG (Bottom bridge) -->
+  <path d="M 360 542 L 382 542 L 382 606 L 718 606 L 718 340 L 736 340" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-emerald)"/>
+  <rect x="466" y="596" width="168" height="18" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="474" y="608" class="sans" font-size="9.5" font-weight="600" fill="#065F46">Öğretmen Onayı → RAG Hafıza</text>
+</svg>
