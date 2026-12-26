@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akıllı Sınav Değerlendirme ve Pedagojik Rehberlik Sistemi — Vaka Çalışması</title>
+  <meta name="description" content="KVKK uyumlu, %100 yerel (on-premise) çalışan, optik okuma, QLoRA/GGUF tabanlı TYT kazanım eşleştirme, Apriori bağımlılık madenciliği ve kişiselleştirilmiş pedagojik rehberlik sistemi vaka çalışması." />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-navy: #181e36;
+      --bg-navy-deep: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-dark: #4338ca;
+      --accent-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #0ea5e9, var(--emerald));
+      z-index: 1001;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-navy);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Layout containers */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: var(--text-primary);
+    }
+
+    .section-lead {
+      font-size: 1.03rem;
+      color: var(--text-secondary);
+      max-width: 760px;
+      margin: 0 0 36px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      padding: 64px 0 56px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    .pill-indigo {
+      background: var(--accent-soft);
+      border-color: #c7d2fe;
+      color: var(--accent-dark);
+    }
+
+    .pill-emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 18px;
+      color: var(--bg-navy-deep);
+      max-width: 900px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+      color: var(--text-secondary);
+      max-width: 800px;
+      margin: 0 0 32px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--bg-navy);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-card.highlight .kpi-value {
+      color: var(--accent-dark);
+    }
+
+    .kpi-card.emerald .kpi-value {
+      color: var(--emerald);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Summary 3-col cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .card-icon.emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .card-icon.navy {
+      background: #e2e8f0;
+      color: var(--bg-navy);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 750;
+      margin: 0 0 10px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .callout-comparison {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    /* Inline code */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--bg-subtle);
+      color: var(--bg-navy);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* Figures & Zoomable SVGs */
+    .figure-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin: 0 0 32px;
+    }
+
+    .figure-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .figure-toolbar strong {
+      color: var(--text-primary);
+    }
+
+    .zoom-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+
+    .figure-media {
+      padding: 16px;
+      background: #ffffff;
+      cursor: zoom-in;
+      display: flex;
+      justify-content: center;
+    }
+
+    .figure-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .figure-caption {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      background: #fcfdff;
+    }
+
+    /* Architecture Layer Cards */
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .layer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .layer-card.db { border-top-color: #0284c7; }
+    .layer-card.apriori { border-top-color: var(--emerald); }
+    .layer-card.ai { border-top-color: #7c3aed; }
+
+    .layer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .layer-title {
+      font-size: 1.02rem;
+      font-weight: 750;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .layer-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .layer-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .layer-list li + li {
+      margin-top: 5px;
+    }
+
+    /* Modules Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .module-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .module-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .module-card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .module-desc {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .module-points {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .module-points li + li {
+      margin-top: 6px;
+    }
+
+    .module-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Privacy Banner */
+    .notice-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #065f46;
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .notice-badge {
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #059669;
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Benchmark Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.row-highlight {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    tr.row-highlight td {
+      color: var(--bg-navy-deep);
+    }
+
+    .smoke-box {
+      background: var(--bg-navy);
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .smoke-box strong {
+      color: #ffffff;
+    }
+
+    .smoke-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .smoke-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #a7f3d0;
+    }
+
+    /* Technical Challenges */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .challenge-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .challenge-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.06rem;
+      font-weight: 750;
+      color: var(--text-primary);
+    }
+
+    .pc-block {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .pc-block + .pc-block {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .pc-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .pc-label.problem {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .pc-label.solution {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    /* Responsibility & Repo */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .repo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .repo-card.dark {
+      background: var(--bg-navy);
+      border-color: var(--bg-navy);
+      color: #e2e8f0;
+    }
+
+    .repo-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 750;
+    }
+
+    .repo-card.dark h3 {
+      color: #ffffff;
+    }
+
+    .repo-card p {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .repo-card.dark p {
+      color: #cbd5e1;
+    }
+
+    .repo-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 28px 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Modal Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 1240px;
+      width: 100%;
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--bg-navy);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .lightbox-body {
+      padding: 16px;
+      overflow: auto;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .lightbox-body img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .layer-grid,
+      .module-grid,
+      .challenge-grid,
+      .repo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 24px 16px;
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      section {
+        padding: 52px 0;
+      }
+      .hero {
+        padding: 44px 0 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#ozet">
+        <span class="brand-mark">AS</span>
+        <span>Akıllı Sınav Analiz · Vaka Çalışması</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        Menü
+      </button>
+      <nav aria-label="Bölüm gezintisi">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#ozet">Özet</a></li>
+          <li><a href="#mimari">Mimari</a></li>
+          <li><a href="#moduller">Modüller</a></li>
+          <li><a href="#onizleme-ve-sonuclar">Arayüz &amp; Sonuçlar</a></li>
+          <li><a href="#zorluklar">Zorluklar</a></li>
+          <li><a href="#sorumluluk-ve-repo">Repo Durumu</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO & ÖZET -->
+    <section class="hero" id="ozet">
+      <div class="container">
+        <div class="hero-badges">
+          <span class="pill pill-indigo">Bitirme Projesi · Teknik Vaka Çalışması</span>
+          <span class="pill pill-emerald">%100 Yerel (On-Premise) &amp; KVKK Uyumlu</span>
+          <span class="pill">.NET 9.0 + SQLite WAL + FastAPI + QLoRA/GGUF</span>
+        </div>
+
+        <h1>Akıllı Sınav Değerlendirme ve Pedagojik Rehberlik Sistemi</h1>
+        <p class="hero-subtitle">
+          Optik okuyucu ham verilerinden (<code>.dat</code> / <code>.csv</code>) ve 2 sütunlu TYT sınav PDF'lerinden yola çıkarak;
+          öğrenci kimlik verilerini buluta aktarmadan, yerel ince ayarlı dil modeli (QLoRA / GGUF), dinamik RAG ve Apriori
+          birliktelik madenciliği ile kazanım bazlı kök neden analizi ve kişiselleştirilmiş çalışma planı üreten uçtan uca masaüstü karar destek sistemi.
+        </p>
+
+        <div class="kpi-grid" aria-label="Temel proje metrikleri">
+          <div class="kpi-card emerald">
+            <div class="kpi-value">%100</div>
+            <div class="kpi-label">Yerel &amp; KVKK Uyumlu</div>
+            <div class="kpi-sub">Sıfır PII şeması, tuzlu SHA-256 <code>AnonimKod</code>, bulut bağımsız</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">81 / 81</div>
+            <div class="kpi-label">MEB TYT Kazanımı</div>
+            <div class="kpi-sub">Türkçe, Matematik+Geo, Sosyal ve Fen tam katalog kapsamı</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-value">%83,2</div>
+            <div class="kpi-label">Yerel QLoRA Doğruluğu</div>
+            <div class="kpi-sub">Deneme 8 (N=125) · Zero-Shot %20,0 → +%63,2 puan artış</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">Apriori</div>
+            <div class="kpi-label">Bağımlılık Madenciliği</div>
+            <div class="kpi-sub">Destek, Güven ve Lift ile önkoşul hata zinciri keşfi</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">1,80 GB</div>
+            <div class="kpi-label">CPU GGUF Dağıtımı</div>
+            <div class="kpi-sub"><code>Q4_K_M</code> niceleme ile GPU'suz okul bilgisayarlarında çalışma</div>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Problem Tanımı</h3>
+            <p>
+              Kurum içi deneme sınavlarında optik okuyucular ham işaretleme verisi üretir; ancak yüzlerce sorunun MEB TYT
+              kazanımlarıyla manuel eşleştirilmesi, A/B kitapçık uyumlanması ve öğrenci bazlı hata örüntülerinin çıkarılması
+              öğretmenler için yüksek iş yükü oluşturur. Çoğu mevcut araç yalnızca skor listesi üretip pedagojik yönlendirme sunmaz.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon emerald">02</div>
+            <h3>Yerel (On-Premise) Yaklaşım &amp; KVKK</h3>
+            <p>
+              Öğrenci sınav geçmişi ve performans verilerinin üçüncü parti bulut yapay zeka API'lerine gönderilmesi KVKK ve
+              kurumsal veri mahremiyeti açısından risklidir. Bu nedenle veri tabanı (SQLite WAL), Apriori motoru ve ince ayarlı
+              <code>Qwen2.5-3B-Instruct</code> modeli tamamen yerel makinede (<code>127.0.0.1</code>) çalışır; yapay zeka servisine
+              yalnızca anonimleştirilmiş öğrenci kodu ve toplu istatistikler iletilir.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon navy">03</div>
+            <h3>Neden Klasik Net Hesaplama Değil?</h3>
+            <p>
+              Klasik net hesabı yalnızca <strong>semptomu</strong> gösterir; öğrencinin aynı puanı hangi eksik kazanımlardan
+              kaybettiğini ve bu eksiklerin birbiriyle nasıl bağlantılı olduğunu gizler.
+            </p>
+            <div class="callout-comparison">
+              <strong>Klasik çıktı:</strong> "Matematik: 12,5 Net"<br />
+              <strong>Kök neden çıktısı:</strong> <em>Üslü Sayılar → Köklü Sayılar</em> (Lift &gt; 1,2) önkoşul kırılması tespit edildi;
+              önce temel üslü ifadeler kapatılmalı.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MİMARİ DİYAGRAM -->
+    <section id="mimari">
+      <div class="container">
+        <span class="section-eyebrow">Sistem Mimarisi</span>
+        <h2 class="section-title">Katmanlı, Çevrimdışı Çalışabilen Yerel Mimari</h2>
+        <p class="section-lead">
+          Sistem, masaüstü istemci katmanı (C# / .NET 9.0 WinForms), sıfır-PII yerel ilişkisel depolama (SQLite WAL),
+          yerel Apriori kural madenciliği motoru ve tek bir HTTP sözleşmesi üzerinden hem GPU QLoRA hem CPU GGUF arka uçlarını
+          soyutlayan Python FastAPI yapay zeka mikroservisinden oluşur.
+        </p>
+
+        <figure class="figure-frame">
+          <div class="figure-toolbar">
+            <span><strong>Şekil 1:</strong> Uçtan uca yerel (on-premise) sistem mimarisi ve veri akışı</span>
+            <button class="zoom-btn" type="button" data-zoom-src="./assets/architecture-diagram.svg" data-zoom-title="Şekil 1: Sistem Mimarisi">
+              Büyüt
+            </button>
+          </div>
+          <div class="figure-media" data-zoom-src="./assets/architecture-diagram.svg" data-zoom-title="Şekil 1: Sistem Mimarisi">
+            <img src="./assets/architecture-diagram.svg" alt="C# .NET 9.0 WinForms, SQLite WAL 10 tablo, Apriori motoru, Python FastAPI, Dinamik TF-IDF RAG ve CPU GGUF / GPU QLoRA katmanlarını gösteren sistem mimarisi diyagramı" loading="eager" />
+          </div>
+          <figcaption class="figure-caption">
+            Tüm bileşenler yerel ağ veya tek cihaz üzerinde (<code>localhost</code>) çalışır. Öğretmen onayları
+            <code>POST /feedback</code> ile dinamik TF-IDF RAG hafızasına aktarılır; CPU dağıtımında FastAPI,
+            <code>llama-server</code> (<code>127.0.0.1:8081</code>) üzerinden 1,80 GB GGUF <code>Q4_K_M</code> modeline şeffaf vekillik yapar.
+          </figcaption>
+        </figure>
+
+        <div class="layer-grid">
+          <article class="layer-card">
+            <div class="layer-header">
+              <h3 class="layer-title">Masaüstü İstemci Katmanı</h3>
+              <span class="layer-tag">C# / .NET 9.0 WinForms</span>
+            </div>
+            <ul class="layer-list">
+              <li>Rol tabanlı giriş (<code>GirisRolForm</code>): Şifresiz <strong>Öğretmen</strong> ve tuzlu SHA-256 + <code>FixedTimeEquals</code> korumalı <strong>Yönetici</strong> modu.</li>
+              <li>4 sekmeli çalışma alanı (<code>Form1</code>): PDF Soru-Konu Eşleştirme, Öğrenci Sonuçları &amp; Karneler, Apriori Hata Analizi ve Akıllı Rehberlik.</li>
+              <li><code>PdfPig 0.1.16</code> ile yerel PDF metin/koordinat çıkarımı ve yapay zeka servisi kapalıyken kural tabanlı çevrimdışı çalışma yedeği.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card db">
+            <div class="layer-header">
+              <h3 class="layer-title">Yerel Veri Tabanı Katmanı</h3>
+              <span class="layer-tag">SQLite WAL · 10 Tablo</span>
+            </div>
+            <ul class="layer-list">
+              <li><code>PRAGMA journal_mode = WAL</code> ve <code>PRAGMA foreign_keys = ON</code> ile güvenli eşzamanlı yerel erişim (<code>Microsoft.Data.Sqlite 9.0.0</code>).</li>
+              <li><strong>10 tablo:</strong> <code>SistemAyarlari</code>, <code>Ogrenciler</code>, <code>KazanimKatalogu</code>, <code>Sinavlar</code>, <code>KitapcikSoruSablonlari</code>, <code>SinavSorulari</code>, <code>OgrenciSinavGecmisi</code>, <code>OgrenciSoruYanitlari</code>, <code>KazanimDurumGecmisi</code>, <code>AnalizOnbellek</code>.</li>
+              <li><strong>Sıfır PII:</strong> Ad, soyad, öğrenci no veya T.C. kimlik sütunu tutulmaz; tüm kayıtlar 32 bayt yerel tuzlu <code>AnonimKod</code> ile izlenir.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card apriori">
+            <div class="layer-header">
+              <h3 class="layer-title">Apriori Bağımlılık Motoru</h3>
+              <span class="layer-tag">Yerel C# · AprioriService</span>
+            </div>
+            <ul class="layer-list">
+              <li>Her öğrencinin hatalı yanıtladığı benzersiz kazanımlar bir "hata sepeti" (transaction) olarak modellenir.</li>
+              <li>L1 sık öğeler → L2 sık ikililer → yönlü kurallar (<code>A → B</code>, <code>B → A</code>) üretilir; <strong>Destek</strong>, <strong>Güven</strong> ve <strong>Lift</strong> hesaplanır.</li>
+              <li>Varsayılan <code>minSupport=%15</code>, <code>minConfidence=%50</code>; <code>Lift &gt; 1,2</code> kurallar arayüzde öne çıkarılır ve Lift/Güven sırasıyla sunulur.</li>
+            </ul>
+          </article>
+
+          <article class="layer-card ai">
+            <div class="layer-header">
+              <h3 class="layer-title">Yerel AI &amp; Dinamik RAG Mikroservisi</h3>
+              <span class="layer-tag">Python FastAPI · :8000</span>
+            </div>
+            <ul class="layer-list">
+              <li>Uç noktalar: <code>/health</code>, <code>/classify</code>, <code>/guidance</code>, <code>/feedback</code>, <code>/feedback/batch</code>, <code>/feedback/stats</code>.</li>
+              <li><code>Qwen2.5-3B-Instruct</code> üzerinde 6.518 SFT örneğiyle (81/81 TYT konusu, doğrulama/testte sıfır sentetik veri) QLoRA ince ayarı.</li>
+              <li><code>scikit-learn</code> <code>TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5))</code> ile anlık öğretmen geri bildirimi RAG hafızası + GPU QLoRA / CPU GGUF <code>Q4_K_M</code> ikili çalışma modu.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ÇEKİRDEK MODÜLLER -->
+    <section id="moduller">
+      <div class="container">
+        <span class="section-eyebrow">Çekirdek Modüller</span>
+        <h2 class="section-title">Ham Optik Veriden Kişiselleştirilmiş Rehberliğe 4 Aşama</h2>
+        <p class="section-lead">
+          Her modül, gerçek okul veri akışındaki bozuk dosya formatları, çift sütunlu kitapçıklar ve donanım kısıtları
+          dikkate alınarak uçtan uca doğrulama mekanizmalarıyla tasarlanmıştır.
+        </p>
+
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-top">
+              <h3>1. Optik <code>.dat</code> / <code>.csv</code> Parser</h3>
+              <span class="module-num">OptikParserService</span>
+            </div>
+            <p class="module-desc">
+              Optik okuyuculardan gelen ham <code>.dat</code>, <code>.csv</code> ve <code>.txt</code> dosyalarını şablon tabanlı
+              veya ayırıcı tabanlı olarak hatasız ayrıştırır.
+            </p>
+            <ul class="module-points">
+              <li><strong>Türkçe Kodlama Desteği:</strong> <code>CodePagesEncodingProvider</code> ile <code>windows-1254</code> (ANSI) okuma ve UTF-8 otomatik geri dönüşü.</li>
+              <li><strong>Otomatik Format Tespiti:</strong> Ayırıcılı (<code>;</code>, <code>\t</code>, <code>,</code>) ve sabit genişlikli şablon (<code>OptikSablon</code>: Kurum, ÖğrenciNo, AdSoyad, Kitapçık, TR/SOS/MAT/FEN dilimleri) ayrımı.</li>
+              <li><strong>Boşluk &amp; Kayma Toleransı:</strong> Boş bırakılan soruları korumak için <code>.Trim()</code> kullanmayan <code>SafeExactString</code> ve kısa/kaymış satırlara karşı <code>SafeSubstring</code> / <code>SafeChar</code> koruması.</li>
+              <li><strong>A/B Kitapçık Eşleme:</strong> Boşlukla ayrılmış, bitişik veya ayırıcılı A/B cevap anahtarlarını okuyarak öğrenci bazlı doğru anahtarla değerlendirir.</li>
+            </ul>
+            <div class="module-tags">
+              <span class="chip">windows-1254</span>
+              <span class="chip">OptikSablon</span>
+              <span class="chip">A/B Kitapçık</span>
+              <span class="chip">Kayma Koruması</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-top">
+              <h3>2. Hibrit Kazanım Eşleştirme &amp; Dinamik RAG</h3>
+              <span class="module-num">PdfSoruParser + LLM</span>
+            </div>
+            <p class="module-desc">
+              Sınav PDF'lerindeki soruları otomatik ayrıştırır, 81 konuluk MEB TYT kataloğuna yerel LLM ile eşler ve
+              öğretmen onaylarıyla modelin yerelde sürekli gelişmesini sağlar.
+            </p>
+            <ul class="module-points">
+              <li><strong>2 Sütunlu PDF Ayrıştırma:</strong> <code>PdfPig</code> ile sayfa genişliğinin ortasından (<code>Width/2</code>) sütun bölme, üst/alt bilgi kırpma, taban çizgisi gruplama (<code>|dy| &lt; 4,0</code>) ve sıralı soru numarası sezgiseli (<code>"11. bardağın"</code> elenirken <code>"14. ab3"</code> korunur).</li>
+              <li><strong>81 Konuluk MEB TYT Kataloğu:</strong> 17 Türkçe, 28 Matematik+Geometri, 18 Sosyal ve 18 Fen kazanımı; Türkçe büyük/küçük harf duyarsız kanonikleştirme.</li>
+              <li><strong>İnsan Döngüde (Teacher-in-the-Loop):</strong> Öğretmen tekil (<code>Konuyu Ata</code>) veya toplu (<code>Eşleşmeleri Onayla</code>) onay verdiğinde düzeltme, yeniden eğitime gerek kalmadan TF-IDF RAG hafızasına (<code>min_sim=0,18</code>, <code>top_k=3</code>) eklenir.</li>
+            </ul>
+            <div class="module-tags">
+              <span class="chip">PdfPig 0.1.16</span>
+              <span class="chip">81 MEB TYT Konusu</span>
+              <span class="chip">QLoRA + TF-IDF RAG</span>
+              <span class="chip">Öğretmen Onayı</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-top">
+              <h3>3. Apriori Bağımlılık Analizi</h3>
+              <span class="module-num">AprioriService</span>
+            </div>
+            <p class="module-desc">
+              Sınıf genelindeki yanlış yanıtları ilişkisel veri madenciliği ile inceleyerek konu önkoşul zincirlerini ve
+              birlikte görülen öğrenme boşluklarını ortaya çıkarır.
+            </p>
+            <ul class="module-points">
+              <li><strong>Hata Sepeti Modellemesi:</strong> A/B kitapçık anahtarına göre <code>Net = max(0, D - Y/4)</code> hesaplanır; her öğrencinin hatalı olduğu benzersiz konular bir işlem sepeti oluşturur.</li>
+              <li><strong>Destek, Güven &amp; Lift:</strong> L1 → L2 sık öğe kümelerinden yönlü <code>A → B</code> kuralları çıkarılır ve Lift ile Güven değerine göre önceliklendirilir.</li>
+              <li><strong>Pedagojik Yorumlama:</strong> <code>Lift &gt; 1,2</code> eşiği üzerindeki anlamlı bağımlılıklar arayüzde yeşil vurgulanır; kural seçildiğinde otomatik pedagojik açıklama üretilir.</li>
+            </ul>
+            <div class="module-tags">
+              <span class="chip">Support / Confidence / Lift</span>
+              <span class="chip">Hata Sepeti</span>
+              <span class="chip">Önkoşul Zinciri</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-top">
+              <h3>4. Pedagojik Raporlama &amp; Boylamsal İzleme</h3>
+              <span class="module-num">Database + /guidance</span>
+            </div>
+            <p class="module-desc">
+              Öğrencinin zaman içindeki kazanım gelişimini kanıta dayalı durum geçişleriyle izler ve KVKK uyumlu
+              kişiselleştirilmiş rehberlik raporu oluşturur.
+            </p>
+            <ul class="module-points">
+              <li><strong>Boylamsal Metrikler:</strong> <code>OgrenciSinavGecmisi</code> tablosunda <code>ZbgSkoru</code> ve <code>TahminiSonrakiNet</code>; <code>SistemAyarlari</code> üzerinden yapılandırılabilir eşikler (<code>EsikTauY=0,70</code>, <code>EsikTauE=0,40</code>, <code>EsikDelta=0,15</code>).</li>
+              <li><strong>Kazanım Durum Makinesi:</strong> <code>KazanimDurumGecmisi</code> ile kanıta dayalı geçişler: <em>Eksik (Teyitli)</em>, <em>Gelişiyor</em>, <em>Kapandı</em> ve <em>Tekrar Düştü</em>.</li>
+              <li><strong>Anonim Rehberlik Raporu:</strong> <code>/guidance</code> yalnızca <code>anonim_kod</code>, ders netleri, trend, eksik kazanımlar ve eşleşen Apriori kurallarını alır; çevrimdışı şablon yedeği ve <code>.txt</code> dışa aktarım sunar.</li>
+            </ul>
+            <div class="module-tags">
+              <span class="chip">ZBG &amp; Net Tahmini</span>
+              <span class="chip">Kazanım Durum Geçişi</span>
+              <span class="chip">Anonim Rapor</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ARAYÜZ ÖNİZLEMELERİ & DEĞERLENDİRME SONUÇLARI -->
+    <section id="onizleme-ve-sonuclar">
+      <div class="container">
+        <span class="section-eyebrow">Arayüz &amp; Deneysel Sonuçlar</span>
+        <h2 class="section-title">Anonimleştirilmiş Arayüz Önizlemeleri ve 4 Yönlü Karşılaştırma</h2>
+        <p class="section-lead">
+          Uygulamanın çalışma ekranları ve 125 soruluk gerçek TYT deneme sınavı (Deneme 8) üzerinde yürütülen
+          4 farklı model/yaklaşım karşılaştırmasının doğrulanmış metrikleri aşağıda özetlenmiştir.
+        </p>
+
+        <div class="notice-banner" role="note">
+          <span class="notice-badge">KVKK Notu</span>
+          <div>
+            Aşağıdaki arayüz önizlemeleri, gerçek öğrenci veya kurum verisi paylaşmamak amacıyla
+            <strong>anonimleştirilmiş ve sentetik temsiller</strong> (ör. <code>OGR-7F3A91C2</code>, <code>OGR-4B8E20D9</code>)
+            kullanılarak hazırlanmıştır.
+          </div>
+        </div>
+
+        <figure class="figure-frame">
+          <div class="figure-toolbar">
+            <span><strong>Şekil 2:</strong> Optik <code>.dat</code> ayrıştırma ve PDF Soru–Konu Eşleştirme ekranı (anonim temsil)</span>
+            <button class="zoom-btn" type="button" data-zoom-src="./assets/ui-optik-analiz.svg" data-zoom-title="Şekil 2: Optik Analiz ve Soru-Konu Eşleştirme">
+              Büyüt
+            </button>
+          </div>
+          <div class="figure-media" data-zoom-src="./assets/ui-optik-analiz.svg" data-zoom-title="Şekil 2: Optik Analiz ve Soru-Konu Eşleştirme">
+            <img src="./assets/ui-optik-analiz.svg" alt="Anonimleştirilmiş öğrenci kodları, A/B kitapçık hizalaması, QLoRA ve RAG gerekçe paneli ile öğretmen onay kontrollerini gösteren arayüz önizlemesi" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption">
+            Masaüstü uygulamasının optik veri yükleme, A/B kitapçık hizalama, yerel QLoRA+RAG tahmin gerekçesi ve
+            öğretmen onay (<code>Konuyu Ata</code> / <code>Eşleşmeleri Onayla</code>) akışını gösteren anonimleştirilmiş ekran temsili.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-frame">
+          <div class="figure-toolbar">
+            <span><strong>Şekil 3:</strong> Apriori Bağımlılık Analizi ve Pedagojik Rehberlik ekranı (anonim temsil)</span>
+            <button class="zoom-btn" type="button" data-zoom-src="./assets/ui-apriori-rehberlik.svg" data-zoom-title="Şekil 3: Apriori ve Pedagojik Rehberlik">
+              Büyüt
+            </button>
+          </div>
+          <div class="figure-media" data-zoom-src="./assets/ui-apriori-rehberlik.svg" data-zoom-title="Şekil 3: Apriori ve Pedagojik Rehberlik">
+            <img src="./assets/ui-apriori-rehberlik.svg" alt="Üslü Sayılar'dan Köklü Sayılar'a Apriori bağımlılık kuralları, kazanım durum rozetleri, ZBG/net tahmini ve 4 bölümlü anonim çalışma planını gösteren arayüz önizlemesi" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption">
+            <code>Lift &gt; 1,2</code> eşiği üzerindeki önkoşul kurallarının (ör. <em>Üslü Sayılar → Köklü Sayılar</em>) vurgulanması,
+            kazanım durum rozetleri (<em>Eksik (Teyitli)</em>, <em>Gelişiyor</em>, <em>Kapandı</em>) ve 4 bölümlü KVKK uyumlu rehberlik çıktısı.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-frame">
+          <div class="figure-toolbar">
+            <span><strong>Şekil 4:</strong> Deneme 8 (N=125) 4 yönlü model doğruluk ve ders bazlı başarım karşılaştırması</span>
+            <button class="zoom-btn" type="button" data-zoom-src="./assets/eval-benchmark.svg" data-zoom-title="Şekil 4: 4 Yönlü Değerlendirme Sonuçları">
+              Büyüt
+            </button>
+          </div>
+          <div class="figure-media" data-zoom-src="./assets/eval-benchmark.svg" data-zoom-title="Şekil 4: 4 Yönlü Değerlendirme Sonuçları">
+            <img src="./assets/eval-benchmark.svg" alt="Zero-Shot %20,0, Kural Tabanlı %59,2, QLoRA V2 %83,2 ve Öğretmen API %100 karşılaştırması ile Türkçe %92,5, Fen %85,0, Sosyal %84,0, Matematik %72,5 kırılımını gösteren değerlendirme grafiği" loading="lazy" />
+          </div>
+          <figcaption class="figure-caption">
+            Doğrulama ve test setlerinde sıfır sentetik veri içeren bağımsız Deneme 8 (N=125) değerlendirmesi.
+            İnce ayarlı yerel <code>Qwen2.5-3B</code> QLoRA V2 modeli, Zero-Shot tabanına göre <strong>+63,2 puan</strong>,
+            kural tabanlı yaklaşıma göre <strong>+24,0 puan</strong> doğruluk artışı sağlamıştır.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap" role="region" aria-label="Deneme 8 (N=125) karşılaştırmalı metrik tablosu">
+          <table>
+            <thead>
+              <tr>
+                <th>Yaklaşım / Model</th>
+                <th>Doğruluk</th>
+                <th>Macro-F1</th>
+                <th>Weighted-F1</th>
+                <th>Geçerli JSON</th>
+                <th>Katalog İçi</th>
+                <th>Ders Kırılımı (TR / MAT / SOS / FEN)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Zero-Shot (<code>Qwen2.5-3B</code>)</td>
+                <td>%20,00</td>
+                <td>0,1005</td>
+                <td>0,2107</td>
+                <td>%98,4</td>
+                <td>%59,2</td>
+                <td>%40,0 / %15,0 / %8,0 / %5,0</td>
+              </tr>
+              <tr>
+                <td>Kural Tabanlı (Baseline)</td>
+                <td>%59,20</td>
+                <td>0,4787</td>
+                <td>0,5672</td>
+                <td>%100,0</td>
+                <td>%100,0</td>
+                <td>%52,5 / %52,5 / %68,0 / %75,0</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>İnce Ayarlı QLoRA V2 (Yerel Modelimiz)</td>
+                <td>%83,20</td>
+                <td>0,6720</td>
+                <td>0,8114</td>
+                <td>%100,0</td>
+                <td>%100,0</td>
+                <td>%92,5 / %72,5 / %84,0 / %85,0</td>
+              </tr>
+              <tr>
+                <td>Öğretmen API (Üst Sınır Referansı)</td>
+                <td>%100,00</td>
+                <td>1,0000</td>
+                <td>1,0000</td>
+                <td>%100,0</td>
+                <td>%100,0</td>
+                <td>%100 / %100 / %100 / %100</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="smoke-box">
+          <div>
+            <strong>CPU GGUF + Dinamik RAG Doğrulama Testi:</strong>
+            Harici GPU olmadan standart CPU üzerinde <code>llama-server</code> (<code>Q4_K_M</code>, 1,80 GB) ile uçtan uca doğrulandı.
+          </div>
+          <div class="smoke-metrics">
+            <span class="smoke-pill">backend=gguf_llama_server</span>
+            <span class="smoke-pill">rag_used=1</span>
+            <span class="smoke-pill">similarity=0.982</span>
+            <span class="smoke-pill">latency=12.4s (CPU)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KARŞILAŞILAN TEKNİK ZORLUKLAR VE ÇÖZÜMLER -->
+    <section id="zorluklar">
+      <div class="container">
+        <span class="section-eyebrow">Mühendislik Kararları</span>
+        <h2 class="section-title">Karşılaşılan Teknik Zorluklar ve Çözümler</h2>
+        <p class="section-lead">
+          Gerçek sınav dosyaları ve okul donanım kısıtlarıyla çalışırken ortaya çıkan başlıca mühendislik problemleri ve
+          kod tabanında uygulanan kalıcı çözümler:
+        </p>
+
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <h3>1. Encoding ve Sabit Genişlik Karakter Kayması (<code>.dat</code>)</h3>
+            <p class="pc-block">
+              <span class="pc-label problem">Zorluk</span>
+              Optik okuyucu çıktıları sıklıkla <code>windows-1254</code> (Türkçe ANSI) kodlamasıyla gelir; standart UTF-8 okuma
+              Türkçe karakterleri bozar. Ayrıca kısa satırlar indeks taşmasına yol açar ve <code>.Trim()</code> kullanımı
+              boş bırakılan soruların pozisyonunu kaydırır.
+            </p>
+            <p class="pc-block">
+              <span class="pc-label solution">Çözüm</span>
+              <code>CodePagesEncodingProvider</code> kaydıyla <code>windows-1254</code> + UTF-8 otomatik geri dönüşü eklendi.
+              Yanıt dilimlerinde boşlukları koruyan <code>SafeExactString</code> ve satır sonu taşmalarını engelleyen
+              <code>SafeSubstring</code> / <code>SafeChar</code> yardımcıları geliştirildi.
+            </p>
+          </article>
+
+          <article class="challenge-card">
+            <h3>2. 2 Sütunlu PDF, A/B Kitapçık &amp; Masaüstü–API Senkronizasyonu</h3>
+            <p class="pc-block">
+              <span class="pc-label problem">Zorluk</span>
+              İki sütunlu TYT PDF'lerinde ham metin çıkarımı sütunları karıştırır ve metin içindeki sıra sayıları
+              (ör. <code>"11. bardağın"</code>) yanlışlıkla yeni soru olarak bölünür. Ayrıca A/B kitapçık sıralaması ve
+              GPU/CPU LLM arka uçları arasında istemci uyumu gerekir.
+            </p>
+            <p class="pc-block">
+              <span class="pc-label solution">Çözüm</span>
+              <code>PdfPig</code> ile <code>Width/2</code> geometrik sütun bölme, <code>|dy| &lt; 4,0</code> taban çizgisi
+              gruplama ve sıralı soru sezgiseli uygulandı. <code>KitapcikSoruSablonlari</code> ile A/B eşlemesi ayrıştırıldı;
+              FastAPI (<code>:8000</code>) GPU QLoRA ve CPU <code>llama-server</code> (<code>:8081</code>) arasında tek API
+              sözleşmesi sunarak C# istemcide sıfır değişiklikle geçiş sağladı.
+            </p>
+          </article>
+
+          <article class="challenge-card">
+            <h3>3. Yerel Önbellekleme, Checkpoint &amp; Mükerrer Dosya Koruması</h3>
+            <p class="pc-block">
+              <span class="pc-label problem">Zorluk</span>
+              Aynı optik veya PDF dosyasının yanlışlıkla tekrar yüklenmesi mükerrer sınav kayıtlarına yol açabilir; tekrarlı
+              analizler ise yerel CPU üzerinde gereksiz gecikme üretir. Öğretmen düzeltmelerinin ani kapanmalarda kaybolmaması gerekir.
+            </p>
+            <p class="pc-block">
+              <span class="pc-label solution">Çözüm</span>
+              SQLite <code>AnalizOnbellek</code> tablosu ile yerel JSON analiz önbelleklemesi, <code>UNIQUE</code> SHA-256
+              <code>OptikDosyaHash</code> / <code>PdfDosyaHash</code> ile mükerrer dosya koruması ve öğretmen RAG geri
+              bildirimleri için <code>.tmp</code> üzerinden atomik JSONL yazımı uygulandı.
+            </p>
+          </article>
+
+          <article class="challenge-card">
+            <h3>4. Donanım Kısıtı &amp; Tasarımdan İtibaren KVKK</h3>
+            <p class="pc-block">
+              <span class="pc-label problem">Zorluk</span>
+              Okul bilgisayarlarında harici GPU bulunmaz; buna karşın öğrenci verilerinin mahremiyeti gereği bulut LLM
+              kullanılamaz ve veri tabanında kimlik bilgisi saklanmamalıdır.
+            </p>
+            <p class="pc-block">
+              <span class="pc-label solution">Çözüm</span>
+              Tüketici sınıfı 6 GB VRAM'li GPU üzerinde QLoRA (4-bit NF4, ~68,2 dk) eğitimi tamamlandıktan sonra model
+              birleştirilip <strong>1,80 GB GGUF <code>Q4_K_M</code></strong> formatına nicelendi. Veri tabanında sıfır PII
+              sütunu, 32 bayt yerel tuzlu SHA-256 <code>AnonimKod</code> (<code>OGR-XXXXXXXXXXXX</code>) ve yönetici girişinde
+              <code>FixedTimeEquals</code> doğrulaması uygulandı.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SORUMLULUK DAĞILIMI & REPO DURUMU -->
+    <section id="sorumluluk-ve-repo">
+      <div class="container">
+        <span class="section-eyebrow">Şeffaflık &amp; Erişim</span>
+        <h2 class="section-title">Sorumluluk Dağılımı ve Kaynak Kod Deposu Durumu</h2>
+        <p class="section-lead">
+          Akademik dürüstlük ve teknik şeffaflık kapsamında projenin geliştirme süreci ve kaynak kod erişim durumu:
+        </p>
+
+        <div class="repo-grid">
+          <article class="repo-card">
+            <h3>Sorumluluk Dağılımı ve Geliştirme Süreci</h3>
+            <p>
+              Projenin çekirdek fikri, problem tanımı, KVKK uyumlu veri modeli, pedagojik değerlendirme kurgusu ve sistem
+              mimarisi kararları <strong>proje sahibine aittir</strong>.
+            </p>
+            <p>
+              Geliştirme sürecinde kodlama, servis entegrasyonu, test ve iterasyon adımlarını hızlandırmak için yapay zeka
+              destekli geliştirme aracı olarak <strong>Antigravity</strong> kullanılmıştır; üretilen tüm bileşenler yerel
+              ortamda test edilerek doğrulanmıştır.
+            </p>
+          </article>
+
+          <article class="repo-card dark">
+            <span class="status-badge"><span class="status-dot"></span> Kaynak Kod Deposu: Private (Özel)</span>
+            <h3>Repo Durumu ve Canlı Demo Talebi</h3>
+            <p>
+              Bitirme projesi aktif olarak devam ettiği için ana kaynak kod deposu şu an <strong>private (özel)</strong>
+              durumdadır. Bu vaka çalışması sayfası, kişisel veri veya gizli anahtar içermeyen kamuya açık teknik özet
+              olarak hazırlanmıştır.
+            </p>
+            <p>
+              Akademik veya teknik değerlendirme kapsamında talep edilmesi halinde <strong>canlı demo ve kod yürüyüşü
+              (code walkthrough)</strong> yapılabilir.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Akıllı Sınav Değerlendirme ve Pedagojik Rehberlik Sistemi — Kamuya Açık Teknik Vaka Çalışması</span>
+      <span>%100 Yerel (On-Premise) · KVKK Uyumlu · Anonimleştirilmiş Önizlemeler</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-content">
+      <div class="lightbox-bar">
+        <span id="lightboxTitle">Görsel Önizleme</span>
+        <button class="lightbox-close" id="lightboxClose" type="button">Kapat (Esc)</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile nav toggle
+      var navToggle = document.getElementById('navToggle');
+      var navLinks = document.getElementById('navLinks');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = navLinks.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        navLinks.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Reading progress bar
+      var progressBar = document.getElementById('progressBar');
+      window.addEventListener('scroll', function () {
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        if (progressBar) {
+          progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+        }
+      }, { passive: true });
+
+      // Active navigation highlight
+      var sections = document.querySelectorAll('main section[id]');
+      var navItems = document.querySelectorAll('.nav-links a');
+      if ('IntersectionObserver' in window && sections.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('id');
+              navItems.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // Lightbox zoom for SVG figures
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxTitle = document.getElementById('lightboxTitle');
+      var lightboxClose = document.getElementById('lightboxClose');
+
+      function openLightbox(src, title) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = title || 'Görsel önizleme';
+        if (lightboxTitle) lightboxTitle.textContent = title || 'Görsel Önizleme';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-zoom-src]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openLightbox(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-title'));
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

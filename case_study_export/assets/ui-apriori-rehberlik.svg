@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-labelledby="apriori-title apriori-desc">
+  <title id="apriori-title">Apriori Önkoşul Bağımlılık Analizi ve Pedagojik Rehberlik Önizlemesi</title>
+  <desc id="apriori-desc">Destek, güven ve lift metrikleriyle konu bağımlılık kuralları, kanıta dayalı kazanım durum rozetleri ve anonim çalışma planını gösteren arayüz önizlemesi.</desc>
+
+  <defs>
+    <filter id="win-shadow2" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas Backdrop -->
+  <rect width="1120" height="660" rx="16" fill="#F1F5F9"/>
+
+  <!-- Desktop App Window -->
+  <rect x="20" y="18" width="1080" height="608" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#win-shadow2)"/>
+
+  <!-- Window Title Bar -->
+  <rect x="20" y="18" width="1080" height="46" rx="12" fill="#181E36"/>
+  <rect x="20" y="52" width="1080" height="12" fill="#181E36"/>
+  <circle cx="42" cy="41" r="6" fill="#EF4444"/>
+  <circle cx="62" cy="41" r="6" fill="#F59E0B"/>
+  <circle cx="82" cy="41" r="6" fill="#10B981"/>
+  <text x="104" y="45" class="sans" font-size="14" font-weight="700" fill="#FFFFFF">Akıllı Sınav Değerlendirme — Apriori Bağımlılık &amp; Pedagojik Rehberlik</text>
+
+  <rect x="866" y="29" width="218" height="24" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+  <circle cx="880" cy="41" r="4" fill="#34D399"/>
+  <text x="890" y="45" class="sans" font-size="11" font-weight="600" fill="#D1FAE5">Anonim Rehberlik • GGUF/QLoRA</text>
+
+  <!-- Tab Bar -->
+  <rect x="20" y="64" width="1080" height="38" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="48" y="88" class="sans" font-size="12" font-weight="500" fill="#64748B">1. Soru - Konu Eşleştirme</text>
+  <text x="234" y="88" class="sans" font-size="12" font-weight="500" fill="#64748B">2. Öğrenci Sonuçları</text>
+
+  <!-- Active Tabs 3 & 4 -->
+  <rect x="386" y="68" width="234" height="34" rx="6" fill="#ECFDF5"/>
+  <rect x="386" y="99" width="234" height="3" fill="#059669"/>
+  <text x="404" y="89" class="sans" font-size="12" font-weight="700" fill="#065F46">3. Apriori Hata Analizi</text>
+
+  <rect x="634" y="68" width="244" height="34" rx="6" fill="#EEF2FF"/>
+  <rect x="634" y="99" width="244" height="3" fill="#4F46E5"/>
+  <text x="652" y="89" class="sans" font-size="12" font-weight="700" fill="#3730A3">4. Akıllı Rehberlik &amp; Rapor</text>
+
+  <!-- ==================== LEFT PANE: APRIORI RULES ==================== -->
+  <rect x="36" y="118" width="546" height="490" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+
+  <!-- Apriori Params Header -->
+  <rect x="36" y="118" width="546" height="48" rx="8" fill="#F8FAFC"/>
+  <line x1="36" y1="166" x2="582" y2="166" stroke="#E2E8F0"/>
+  <text x="50" y="147" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Apriori Önkoşul Kuralları</text>
+
+  <rect x="242" y="130" width="102" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="252" y="146" class="sans" font-size="10.5" font-weight="600" fill="#334155">Min Destek: %15</text>
+
+  <rect x="352" y="130" width="100" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="362" y="146" class="sans" font-size="10.5" font-weight="600" fill="#334155">Min Güven: %50</text>
+
+  <rect x="460" y="130" width="108" height="24" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="472" y="146" class="sans" font-size="10.5" font-weight="700" fill="#047857">Lift &gt; 1.2 (Güçlü)</text>
+
+  <!-- Rules Table Header -->
+  <rect x="36" y="166" width="546" height="30" fill="#F1F5F9"/>
+  <text x="48" y="185" class="sans" font-size="11" font-weight="700" fill="#334155">Öncül Kazanım (A)</text>
+  <text x="196" y="185" class="sans" font-size="11" font-weight="700" fill="#334155">→</text>
+  <text x="220" y="185" class="sans" font-size="11" font-weight="700" fill="#334155">Artçıl Kazanım (B)</text>
+  <text x="394" y="185" class="sans" font-size="11" font-weight="700" fill="#334155">Destek</text>
+  <text x="454" y="185" class="sans" font-size="11" font-weight="700" fill="#334155">Güven</text>
+  <text x="522" y="185" class="sans" font-size="11" font-weight="700" fill="#334155">Lift</text>
+
+  <!-- Rule Row 1 (Selected, High Lift Mint #F0FFF0) -->
+  <rect x="37" y="196" width="544" height="46" fill="#F0FFF0"/>
+  <rect x="37" y="196" width="4" height="46" fill="#059669"/>
+  <text x="48" y="223" class="sans" font-size="11.5" font-weight="700" fill="#065F46">Üslü Sayılar</text>
+  <text x="196" y="223" class="sans" font-size="12" font-weight="700" fill="#059669">→</text>
+  <text x="220" y="223" class="sans" font-size="11.5" font-weight="700" fill="#065F46">Köklü Sayılar</text>
+  <text x="400" y="223" class="mono" font-size="11" fill="#334155">%28</text>
+  <text x="460" y="223" class="mono" font-size="11" font-weight="700" fill="#065F46">%82</text>
+  <rect x="514" y="208" width="54" height="22" rx="11" fill="#059669"/>
+  <text x="527" y="223" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF">2.41</text>
+
+  <!-- Rule Row 2 (High Lift Mint) -->
+  <line x1="36" y1="242" x2="582" y2="242" stroke="#E2E8F0"/>
+  <rect x="37" y="243" width="544" height="45" fill="#F0FFF0"/>
+  <text x="48" y="270" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Oran - Orantı</text>
+  <text x="196" y="270" class="sans" font-size="12" fill="#059669">→</text>
+  <text x="220" y="270" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Yüzde Problemleri</text>
+  <text x="400" y="270" class="mono" font-size="11" fill="#334155">%24</text>
+  <text x="460" y="270" class="mono" font-size="11" font-weight="600" fill="#047857">%76</text>
+  <rect x="514" y="255" width="54" height="22" rx="11" fill="#D1FAE5"/>
+  <text x="527" y="270" class="mono" font-size="10.5" font-weight="700" fill="#065F46">2.15</text>
+
+  <!-- Rule Row 3 (High Lift Mint) -->
+  <line x1="36" y1="288" x2="582" y2="288" stroke="#E2E8F0"/>
+  <rect x="37" y="289" width="544" height="45" fill="#F0FFF0"/>
+  <text x="48" y="316" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Temel Kavramlar</text>
+  <text x="196" y="316" class="sans" font-size="12" fill="#059669">→</text>
+  <text x="220" y="316" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Çarpanlara Ayırma</text>
+  <text x="400" y="316" class="mono" font-size="11" fill="#334155">%21</text>
+  <text x="460" y="316" class="mono" font-size="11" font-weight="600" fill="#047857">%71</text>
+  <rect x="514" y="301" width="54" height="22" rx="11" fill="#D1FAE5"/>
+  <text x="527" y="316" class="mono" font-size="10.5" font-weight="700" fill="#065F46">1.88</text>
+
+  <!-- Rule Row 4 -->
+  <line x1="36" y1="334" x2="582" y2="334" stroke="#E2E8F0"/>
+  <rect x="37" y="335" width="544" height="45" fill="#FFFFFF"/>
+  <text x="48" y="362" class="sans" font-size="11.5" fill="#334155">Sözcükte Anlam</text>
+  <text x="196" y="362" class="sans" font-size="12" fill="#64748B">→</text>
+  <text x="220" y="362" class="sans" font-size="11.5" fill="#334155">Paragrafta Yapı</text>
+  <text x="400" y="362" class="mono" font-size="11" fill="#475569">%19</text>
+  <text x="460" y="362" class="mono" font-size="11" fill="#334155">%64</text>
+  <rect x="514" y="347" width="54" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="527" y="362" class="mono" font-size="10.5" font-weight="600" fill="#334155">1.54</text>
+
+  <!-- Rule Row 5 -->
+  <line x1="36" y1="380" x2="582" y2="380" stroke="#E2E8F0"/>
+  <rect x="37" y="381" width="544" height="45" fill="#FFFFFF"/>
+  <text x="48" y="408" class="sans" font-size="11.5" fill="#334155">Basınç</text>
+  <text x="196" y="408" class="sans" font-size="12" fill="#64748B">→</text>
+  <text x="220" y="408" class="sans" font-size="11.5" fill="#334155">Kaldırma Kuvveti</text>
+  <text x="400" y="408" class="mono" font-size="11" fill="#475569">%16</text>
+  <text x="460" y="408" class="mono" font-size="11" fill="#334155">%58</text>
+  <rect x="514" y="393" width="54" height="22" rx="11" fill="#F1F5F9"/>
+  <text x="527" y="408" class="mono" font-size="10.5" font-weight="600" fill="#334155">1.32</text>
+
+  <!-- Bottom Pedagogical Insight Bar -->
+  <rect x="50" y="446" width="518" height="146" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <rect x="50" y="446" width="5" height="146" rx="2" fill="#059669"/>
+  <text x="68" y="470" class="sans" font-size="12" font-weight="700" fill="#065F46">Otomatik Pedagojik Kural Yorumu (Lift = 2.41)</text>
+  <text x="68" y="494" class="sans" font-size="11.5" fill="#1E293B">"Üslü Sayılar" kazanımında hata yapan öğrencilerin %82'si aynı sınavda</text>
+  <text x="68" y="513" class="sans" font-size="11.5" fill="#1E293B">"Köklü Sayılar" sorularında da hata yapmaktadır (rastlantısal beklentinin</text>
+  <text x="68" y="532" class="sans" font-size="11.5" fill="#1E293B">2,41 katı).</text>
+  <text x="68" y="558" class="sans" font-size="11.5" font-weight="700" fill="#047857">Önerilen Müdahale Sırası:</text>
+  <text x="68" y="577" class="sans" font-size="11.5" fill="#065F46">Önce "Üslü Sayılar" kök eksiği kapatılmalı, ardından "Köklü Sayılar" işlenmelidir.</text>
+
+  <!-- ==================== RIGHT PANE: GUIDANCE & MASTERY TRACKING ==================== -->
+  <rect x="598" y="118" width="486" height="490" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+
+  <!-- Anonymized Student Header -->
+  <rect x="598" y="118" width="486" height="62" rx="8" fill="#EEF2FF"/>
+  <line x1="598" y1="180" x2="1084" y2="180" stroke="#C7D2FE"/>
+  <text x="614" y="142" class="mono" font-size="13" font-weight="700" fill="#312E81">OGR-7F3A91C2</text>
+  <text x="738" y="142" class="sans" font-size="11.5" fill="#475569">• Anonim Öğrenci Profili</text>
+
+  <text x="614" y="166" class="sans" font-size="11.5" font-weight="600" fill="#1E293B">Son Net: 74,25 (+3,50)</text>
+  <text x="774" y="166" class="sans" font-size="11.5" font-weight="600" fill="#4F46E5">Tahmini Sonraki Net: 78,0</text>
+  <text x="954" y="166" class="sans" font-size="11.5" font-weight="600" fill="#059669">ZBG: +0.64</text>
+
+  <!-- Mastery Status Section -->
+  <text x="614" y="204" class="sans" font-size="12" font-weight="700" fill="#0F172A">Kanıta Dayalı Kazanım Durum İzleme</text>
+
+  <!-- Badge Card 1 -->
+  <rect x="614" y="216" width="454" height="34" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="628" y="237" class="sans" font-size="11.5" font-weight="700" fill="#7F1D1D">Üslü Sayılar (Matematik)</text>
+  <rect x="944" y="222" width="112" height="22" rx="11" fill="#DC2626"/>
+  <text x="960" y="237" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">Eksik (Teyitli)</text>
+
+  <!-- Badge Card 2 -->
+  <rect x="614" y="256" width="454" height="34" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="628" y="277" class="sans" font-size="11.5" font-weight="700" fill="#78350F">Köklü Sayılar (Matematik)</text>
+  <rect x="976" y="262" width="80" height="22" rx="11" fill="#D97706"/>
+  <text x="992" y="277" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">Gelişiyor</text>
+
+  <!-- Badge Card 3 -->
+  <rect x="614" y="296" width="454" height="34" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="628" y="317" class="sans" font-size="11.5" font-weight="700" fill="#064E3B">Paragrafta Ana Düşünce (Türkçe)</text>
+  <rect x="982" y="302" width="74" height="22" rx="11" fill="#059669"/>
+  <text x="998" y="317" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">Kapandı</text>
+
+  <!-- Structured Guidance Report -->
+  <rect x="614" y="344" width="454" height="202" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="628" y="366" class="sans" font-size="12" font-weight="700" fill="#312E81">Yapılandırılmış Pedagojik Rehberlik Planı (Yerel LLM)</text>
+
+  <text x="628" y="388" class="sans" font-size="11" font-weight="700" fill="#0F172A">1. Genel Başarı Özeti:</text>
+  <text x="628" y="405" class="sans" font-size="11" fill="#334155">Türkçe (%88) güçlü seyrediyor. Matematikte cebirsel önkoşul zinciri</text>
+  <text x="628" y="421" class="sans" font-size="11" fill="#334155">kapatıldığında +4,0 net artış potansiyeli öngörülmektedir.</text>
+
+  <text x="628" y="445" class="sans" font-size="11" font-weight="700" fill="#0F172A">2. Öncelikli 1 Haftalık Çalışma Planı:</text>
+  <text x="628" y="463" class="sans" font-size="11" fill="#334155">• Gün 1–2: Üslü Sayılar temel kurallar + 25 kazanım sorusu</text>
+  <text x="628" y="481" class="sans" font-size="11" fill="#334155">• Gün 3–4: Köklü Sayılar &amp; üslü-köklü dönüşüm uygulaması</text>
+  <text x="628" y="499" class="sans" font-size="11" fill="#334155">• Gün 5: 15 soruluk karma tarama ile durum teyidi (TauY ≥ 0.70)</text>
+
+  <text x="628" y="532" class="mono" font-size="10" fill="#64748B">KVKK Notu: API çağrısında yalnızca OGR-7F3A91C2 kodu kullanıldı.</text>
+
+  <!-- Bottom Action Buttons -->
+  <rect x="614" y="558" width="232" height="36" rx="7" fill="#4F46E5"/>
+  <text x="646" y="581" class="sans" font-size="12" font-weight="600" fill="#FFFFFF">Akıllı Tavsiye Raporu Üret</text>
+
+  <rect x="858" y="558" width="210" height="36" rx="7" fill="#2E8B57"/>
+  <text x="892" y="581" class="sans" font-size="12" font-weight="600" fill="#FFFFFF">Raporu Dışa Aktar (.txt)</text>
+
+  <!-- Anonymized Caption -->
+  <text x="560" y="646" text-anchor="middle" class="sans" font-size="11.5" fill="#64748B">Temsili ve anonimleştirilmiş arayüz önizlemesi — KVKK gereği gerçek öğrenci veya kurum verisi içermez.</text>
+</svg>
